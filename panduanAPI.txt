@@ -1,0 +1,210 @@
+# 🔑 Panduan Lengkap Setup API Key
+
+## ⚡ CARA TERCEPAT (Langsung di app.py)
+
+### **Step 1: Buka file `app.py`**
+
+### **Step 2: Cari bagian ini di BARIS 7-11** (paling atas):
+
+```python
+# ========================================
+# 🔑 TARUH API KEY ANDA DI SINI
+# ========================================
+# Ganti 'YOUR_API_KEY_HERE' dengan API key Gemini Anda
+# Contoh: GEMINI_API_KEY = "AIzaSyAbc123def456ghi789jkl012mno345pqr"
+
+GEMINI_API_KEY = "YOUR_API_KEY_HERE"
+
+# ========================================
+```
+
+### **Step 3: Ganti `YOUR_API_KEY_HERE` dengan API key Anda**
+
+**SEBELUM:**
+```python
+GEMINI_API_KEY = "YOUR_API_KEY_HERE"
+```
+
+**SESUDAH:**
+```python
+GEMINI_API_KEY = "AIzaSyDcdP0UCPIxI_WNIYvIqQEFvMmjbhjHghI"
+```
+
+⚠️ **INGAT:** Gunakan API key BARU yang Anda generate, bukan contoh di atas!
+
+### **Step 4: Save file & Jalankan**
+
+```bash
+streamlit run app.py
+```
+
+**DONE!** ✅ API key sudah terkonfigurasi otomatis!
+
+---
+
+## 🎯 Visual Guide - Lokasi Persis di Kode
+
+```python
+import streamlit as st
+import google.generativeai as genai
+import json
+import re
+from datetime import datetime
+
+# ========================================
+# 🔑 TARUH API KEY ANDA DI SINI  ← ← ← LOKASI NYA DI SINI!
+# ========================================
+# Ganti 'YOUR_API_KEY_HERE' dengan API key Gemini Anda
+# Contoh: GEMINI_API_KEY = "AIzaSyAbc123def456ghi789jkl012mno345pqr"
+
+GEMINI_API_KEY = "YOUR_API_KEY_HERE"  ← ← ← EDIT BARIS INI!
+
+# ========================================
+
+# Configure page
+st.set_page_config(
+    page_title="Personal Advisor - Business Planning AI",
+    page_icon="💼",
+    layout="wide"
+)
+```
+
+---
+
+## 📋 Checklist Setup:
+
+- [ ] Buka `app.py` dengan text editor (Notepad++, VS Code, Sublime, dll)
+- [ ] Scroll ke PALING ATAS file (baris 7-11)
+- [ ] Cari baris: `GEMINI_API_KEY = "YOUR_API_KEY_HERE"`
+- [ ] Ganti `YOUR_API_KEY_HERE` dengan API key Anda (dalam tanda kutip)
+- [ ] Save file (Ctrl+S)
+- [ ] Jalankan: `streamlit run app.py`
+- [ ] Lihat pesan "✅ API Key sudah terkonfigurasi!" di aplikasi
+
+---
+
+## 🔍 Cara Cek Apakah Sudah Benar:
+
+### ✅ **BENAR:**
+```python
+GEMINI_API_KEY = "AIzaSyAbc123-def456ghi789jkl"
+```
+- Ada tanda kutip `"..."`
+- Tidak ada spasi berlebih
+- API key lengkap
+
+### ❌ **SALAH:**
+```python
+GEMINI_API_KEY = YOUR_API_KEY_HERE  # ❌ Tidak ada tanda kutip
+GEMINI_API_KEY = "AIzaSy..."        # ❌ API key dipotong
+GEMINI_API_KEY = ""                 # ❌ Kosong
+GEMINI_API_KEY= "AIza..."           # ⚠️ Bisa jalan tapi format jelek
+```
+
+---
+
+## 📍 File Structure Akhir:
+
+```
+📁 personal-advisor/
+   ├── 📄 app.py              ← API KEY DITARUH DI SINI (baris 11)
+   ├── 📄 requirements.txt
+   └── 📄 README.md
+```
+
+---
+
+## 🚀 Test Apakah Berhasil:
+
+1. Jalankan: `streamlit run app.py`
+2. Browser otomatis buka
+3. **Jika berhasil:** Anda akan lihat pesan hijau "✅ API Key sudah terkonfigurasi!"
+4. **Jika gagal:** Masih ada field input API key yang muncul
+5. Test dengan input produk: "Kopi susu kekinian"
+6. Klik "Analisis Bisnis Saya"
+7. Tunggu 3-5 detik
+8. Hasil analisis muncul!
+
+---
+
+## ⚠️ TROUBLESHOOTING:
+
+### **Masalah: Masih muncul field input API key**
+
+**Penyebab:** API key belum diganti atau format salah
+
+**Solusi:**
+```python
+# Cek lagi baris ini, pastikan sudah diganti
+GEMINI_API_KEY = "AIzaSy-PASTE-API-KEY-ANDA-DI-SINI"
+```
+
+### **Masalah: Error "Invalid API Key"**
+
+**Penyebab:** API key salah atau sudah expired
+
+**Solusi:**
+1. Buka https://makersuite.google.com/app/apikey
+2. Generate API key BARU
+3. Copy API key baru
+4. Paste di `app.py` baris 11
+5. Save dan jalankan ulang
+
+### **Masalah: Error "Module not found"**
+
+**Solusi:**
+```bash
+pip install streamlit google-generativeai
+```
+
+---
+
+## 🔐 CARA AMAN (RECOMMENDED untuk Production):
+
+Jika mau share kode atau upload ke GitHub, **JANGAN** taruh API key langsung di `app.py`!
+
+**Gunakan cara ini:**
+
+### **1. Buat file `.gitignore`:**
+```
+config.py
+.env
+__pycache__/
+*.pyc
+```
+
+### **2. Buat file `config.py`:**
+```python
+GEMINI_API_KEY = "AIzaSy-YOUR-REAL-API-KEY"
+```
+
+### **3. Update `app.py` baris 11:**
+```python
+try:
+    from config import GEMINI_API_KEY
+except ImportError:
+    GEMINI_API_KEY = "YOUR_API_KEY_HERE"
+```
+
+### **4. Struktur folder:**
+```
+📁 personal-advisor/
+   ├── 📄 app.py
+   ├── 📄 config.py          ← API key di sini (JANGAN di-commit!)
+   ├── 📄 .gitignore         ← Blokir config.py
+   └── 📄 requirements.txt
+```
+
+---
+
+## 📞 Butuh Bantuan?
+
+Jika masih error, beritahu saya:
+1. Error message yang muncul
+2. Screenshot (tanpa API key ya!)
+3. Python version: `python --version`
+4. Streamlit version: `streamlit --version`
+
+---
+
+**Good luck! 🚀**
