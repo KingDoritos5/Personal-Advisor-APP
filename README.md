@@ -1,4 +1,4 @@
-# 💼 Personal Advisor v2.0 — Web-Grounded Business AI Indonesia
+# 💼 Personal Advisor — Web-Grounded Business AI Indonesia
 
 Aplikasi analisis bisnis berbasis AI yang mencari data real-time dari internet **sebelum** AI bekerja — sehingga harga bahan baku, harga kompetitor, dan tren pasar yang dianalisis adalah data aktual, bukan tebakan.
 
